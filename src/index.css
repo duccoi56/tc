@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f6f4;
+  --bg-outer: #ecece8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f0ec;
+  --border-hairline: rgba(17, 19, 21, 0.08);
+  --border-strong: rgba(17, 19, 21, 0.14);
+  --text-primary: #111315;
+  --text-secondary: #646970;
+  --text-tertiary: #8a9099;
+  --accent-growth: #0f766e;
+  --accent-growth-soft: rgba(15, 118, 110, 0.09);
+  --accent-caution: #b45309;
+  --accent-caution-soft: rgba(180, 83, 9, 0.09);
+  --accent-danger: #b91c1c;
+  --accent-danger-soft: rgba(185, 28, 28, 0.08);
+  --ease-ios: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@media (min-width: 441px) {
+  html,
+  body {
+    background-color: var(--bg-outer);
+  }
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-canvas);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 441px) {
+  .app-shell {
+    border-left: 1px solid var(--border-hairline);
+    border-right: 1px solid var(--border-hairline);
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+}
+
+.hairline-divider {
+  border-color: var(--border-hairline);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom-bar {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.tab-bar-glass {
+  background-color: rgba(246, 246, 244, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.main-scroll-pad {
+  padding-bottom: calc(144px + env(safe-area-inset-bottom));
+}
+
+.fab-position {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+}
+
+.ios-press {
+  transition: transform 180ms var(--ease-ios), opacity 180ms var(--ease-ios), background-color 180ms var(--ease-ios), border-color 180ms var(--ease-ios);
+}
+
+.ios-press:active {
+  transform: scale(0.975);
+}
+
+/* Minimalist iOS-style Range Slider */
+input[type="range"].ios-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  touch-action: pan-y;
+}
+
+input[type="range"].ios-slider:focus {
+  outline: none;
+}
+
+input[type="range"].ios-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--slider-track, #e2e4e8);
+}
+
+input[type="range"].ios-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--slider-accent, #0f766e);
+  box-shadow: 0 1px 4px rgba(17, 19, 21, 0.14);
+  margin-top: -9px;
+  transition: transform 160ms var(--ease-ios), box-shadow 160ms var(--ease-ios);
+}
+
+input[type="range"].ios-slider:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow: 0 2px 8px rgba(17, 19, 21, 0.18);
+}
+
+input[type="range"].ios-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--slider-track, #e2e4e8);
+}
+
+input[type="range"].ios-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--slider-accent, #0f766e);
+  box-shadow: 0 1px 4px rgba(17, 19, 21, 0.14);
+}
+
+/* Smooth Sheet & Fade Animations */
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subtleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheetSlideUp 230ms var(--ease-ios) forwards;
+}
+
+.backdrop-enter {
+  animation: backdropFadeIn 190ms var(--ease-ios) forwards;
+}
+
+.tab-enter {
+  animation: subtleFadeIn 190ms var(--ease-ios) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
